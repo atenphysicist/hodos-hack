@@ -103,6 +103,11 @@ h1{margin:0;font-size:clamp(26px,5vw,52px);line-height:1.35;color:#fff;text-shad
 .hbar{display:grid;grid-template-columns:110px 1fr 48px;gap:10px;align-items:center}
 .hbar .track{height:20px;background:#2A2A2A;box-shadow:0 0 0 2px #000}.hbar .fill{height:100%;background:var(--xp);box-shadow:inset 0 -5px 0 #3F8F00}
 .src-note{font-size:12px;color:var(--mut);line-height:1.6}.src-note a{color:#9CDCFE}
+.sp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.sp>div{padding:20px;display:flex;flex-direction:column;gap:8px}
+.sp .tag{font-family:'Press Start 2P',monospace;font-size:8px;color:#1A2A08;background:var(--xp);padding:5px 7px;align-self:flex-start}
+.sp .tag.t2{background:var(--gold);color:#3A3000}.sp .tag.t3{background:#9CDCFE;color:#0A2A3A}
+.sp b{color:#fff}
 .gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .gl div{padding:18px;display:flex;flex-direction:column;gap:8px}
 @media (max-width:640px){.causes{grid-template-columns:1fr}.causes .core{position:static;transform:none;order:-1}}
@@ -171,6 +176,7 @@ html{scroll-behavior:smooth}
 <a href="#duplas"><span style="color:#CBCB41">⇄</span> duplas.json</a>
 <a href="#plan"><span style="color:#FFFF55">Φ</span> plan.flow</a>
 <a href="#b2b"><span style="color:#FF9A3C">$</span> b2b.md</a>
+<a href="#sponsors"><span style="color:#FFD43B">★</span> sponsors.json</a>
 <a href="#datos"><span style="color:#89E051">▤</span> datos.csv</a>
 <a href="#piezas"><span style="color:#3178C6">TS</span> piezas.ts</a>
 <a href="#reglas"><span style="color:#89E051">$_</span> reglas.sh</a>
@@ -178,11 +184,11 @@ html{scroll-behavior:smooth}
 <div class="hud" style="margin:28px 14px 0;padding:16px;display:flex;flex-direction:column;gap:12px">
 <span class="px" style="font-size:9px;color:var(--gold)">◆ MISIÓN ACTIVA</span>
 <span class="px" style="font-size:11px;line-height:1.7;color:#fff">Ganar la Hack Infra Futuro</span>
-<span class="vt" style="font-size:20px;color:#AAA;line-height:1.1">Track: se revela en la apertura</span>
+<span class="vt" style="font-size:19px;color:#AAA;line-height:1.15">Tracks: gobierno listo para agentes · infraestructura para agentes · Payku</span>
 </div>
 </aside>
 <main>
-<div class="tabs"><a href="#inicio" class="on">inicio.md</a><a href="#jugadores">jugadores.exe</a><a href="#duplas">duplas.json</a><a href="#plan">plan.flow</a><a href="#b2b">b2b.md</a><a href="#datos">datos.csv</a><a href="#piezas">piezas.ts</a><a href="#reglas">reglas.sh</a><a href="#glosario">glosario.txt</a></div>
+<div class="tabs"><a href="#inicio" class="on">inicio.md</a><a href="#jugadores">jugadores.exe</a><a href="#duplas">duplas.json</a><a href="#plan">plan.flow</a><a href="#b2b">b2b.md</a><a href="#sponsors">sponsors.json</a><a href="#datos">datos.csv</a><a href="#piezas">piezas.ts</a><a href="#reglas">reglas.sh</a><a href="#glosario">glosario.txt</a></div>
 <div class="wrap">
 
 <section id="inicio" class="hero reveal">
@@ -248,6 +254,32 @@ html{scroll-behavior:smooth}
 <div class="hud reveal" style="--d:.25s"><span class="px" style="font-size:9px;color:var(--gold)">EL PITCH</span><span style="font-size:14px;line-height:1.6;color:#CCC">Una empresa sabe cuánto le cuesta su problema. Eso nos da un número concreto que mostrar al jurado.</span></div>
 </div>
 <div class="mcpanel obj reveal" style="max-width:780px"><span class="px" style="font-size:10px">LAS 3 PREGUNTAS B2B</span><span style="font-size:14px;line-height:1.8;color:#2B2B2B">1) ¿Quién paga? (una persona con cargo, no "la gente")<br>2) ¿Cuánto le cuesta hoy el problema? (horas, plata, errores)<br>3) ¿Qué número mejora con nosotros?</span></div>
+</section>
+
+<section id="sponsors" style="display:flex;flex-direction:column;gap:26px">
+<div class="head reveal"><span class="cm">// sponsors.json — quién pone el desafío y qué busca</span>
+<h1 style="font-size:clamp(22px,3.4vw,38px)">LOS TRACKS<br><span style="color:var(--gold)">Y LOS SPONSORS</span></h1>
+<p class="intro">El sitio oficial dice el problema en una frase: <b style="color:#fff">"los agentes se traban cuando no pueden entrar a sistemas reales"</b>. Hay que construir agentes que funcionen con sistemas reales.</p></div>
+<div class="why">
+<div class="mcpanel reveal" style="padding:20px;display:flex;flex-direction:column;gap:8px"><span class="px" style="font-size:9px;color:#3E5F1E">TRACK 1</span><span class="px" style="font-size:11px;line-height:1.6">AGENT-READY GOVERNMENT</span><span style="font-size:14px;line-height:1.6;color:#2B2B2B">Gobierno listo para agentes: datos públicos que existen pero nadie puede consultar fácil.</span></div>
+<div class="mcpanel reveal" style="padding:20px;display:flex;flex-direction:column;gap:8px;--d:.1s"><span class="px" style="font-size:9px;color:#3E5F1E">TRACK 2</span><span class="px" style="font-size:11px;line-height:1.6">AGENT INFRASTRUCTURE</span><span style="font-size:14px;line-height:1.6;color:#2B2B2B">Infraestructura para agentes: procesos internos de empresas que hoy nadie puede automatizar.</span></div>
+<div class="mcpanel reveal" style="padding:20px;display:flex;flex-direction:column;gap:8px;--d:.2s"><span class="px" style="font-size:9px;color:#3E5F1E">TRACK SPONSOR</span><span class="px" style="font-size:11px;line-height:1.6">PAYKU</span><span style="font-size:14px;line-height:1.6;color:#2B2B2B">Desafío propio de Payku, pasarela de pagos para negocios en Chile y Perú.</span></div>
+</div>
+<div class="head reveal"><h3 class="px" style="margin:0;font-size:13px;color:#fff;line-height:1.6">QUÉ HACE CADA SPONSOR Y QUÉ NOS SIRVE</h3>
+<p class="intro" style="font-size:14px"><span class="tag" style="font-family:'Press Start 2P',monospace;font-size:8px;background:var(--xp);color:#1A2A08;padding:4px 6px">USARLO</span> herramienta que podemos meter en el proyecto · <span style="font-family:'Press Start 2P',monospace;font-size:8px;background:var(--gold);color:#3A3000;padding:4px 6px">IDEA</span> nos da pistas de qué problema elegir · <span style="font-family:'Press Start 2P',monospace;font-size:8px;background:#9CDCFE;color:#0A2A3A;padding:4px 6px">CONTACTO</span> para conversar en el evento</p></div>
+<div class="sp">
+<div class="hud reveal"><span class="tag">USARLO</span><span class="px" style="font-size:11px;color:#fff">PAYKU</span><span style="font-size:13px;line-height:1.6;color:#CCC">Pasarela de pagos: tarjetas, transferencias, suscripciones y pagos masivos para negocios. Tiene API.</span><span style="font-size:13px;line-height:1.6;color:#AAA"><b>Para nosotros:</b> tiene su propio track. Un agente que cobra, concilia o hace pagos con control humano.</span></div>
+<div class="hud reveal"><span class="tag">USARLO</span><span class="px" style="font-size:11px;color:#fff">CROMA</span><span style="font-size:13px;line-height:1.6;color:#CCC">API de datos de gobierno para agentes: causas judiciales, empresas, sanciones, vehículos, licitaciones y leyes, en 9 países.</span><span style="font-size:13px;line-height:1.6;color:#AAA"><b>Para nosotros:</b> calza directo con el track de gobierno. Todos reciben 1 mes gratis.</span></div>
+<div class="hud reveal"><span class="tag">USARLO</span><span class="px" style="font-size:11px;color:#fff">ELEVENLABS</span><span style="font-size:13px;line-height:1.6;color:#CCC">Audio con IA: agentes de voz, texto a voz y transcripción.</span><span style="font-size:13px;line-height:1.6;color:#AAA"><b>Para nosotros:</b> hay premio aparte a "Mejor uso de ElevenLabs". Un agente que se habla en vez de escribirse.</span></div>
+<div class="hud reveal"><span class="tag">USARLO</span><span class="px" style="font-size:11px;color:#fff">FIRECRAWL</span><span style="font-size:13px;line-height:1.6;color:#CCC">Convierte sitios web en datos ordenados para agentes.</span><span style="font-size:13px;line-height:1.6;color:#AAA"><b>Para nosotros:</b> sirve cuando un dato público solo existe en una página web. 5.000 créditos para todos.</span></div>
+<div class="hud reveal"><span class="tag">USARLO</span><span class="px" style="font-size:11px;color:#fff">BUK</span><span style="font-size:13px;line-height:1.6;color:#CCC">Software de recursos humanos chileno: sueldos, asistencia y personas. Tiene API abierta.</span><span style="font-size:13px;line-height:1.6;color:#AAA"><b>Para nosotros:</b> ejemplo perfecto de "proceso interno" para el track de infraestructura.</span></div>
+<div class="hud reveal"><span class="tag t2">IDEA</span><span class="px" style="font-size:11px;color:#fff">CCHC + CENIA</span><span style="font-size:13px;line-height:1.6;color:#CCC">La Cámara Chilena de la Construcción y el Centro Nacional de IA ya hicieron juntos REVI, un asistente con IA para permisos de construcción en municipios. CENIA lideró Latam-GPT.</span><span style="font-size:13px;line-height:1.6;color:#AAA"><b>Para nosotros:</b> los trámites lentos del Estado les importan a dos sponsors a la vez.</span></div>
+<div class="hud reveal"><span class="tag t3">CONTACTO</span><span class="px" style="font-size:11px;color:#fff">MARKIP</span><span style="font-size:13px;line-height:1.6;color:#CCC">Registro de marcas. Asesorías en el evento y el 1º lugar se lleva el registro de una marca.</span><span style="font-size:13px;line-height:1.6;color:#AAA"><b>Para nosotros:</b> preguntarles si "Hodos" se puede registrar.</span></div>
+<div class="hud reveal"><span class="tag t3">CONTACTO</span><span class="px" style="font-size:11px;color:#fff">WALLBIT · SMART PLUS</span><span style="font-size:13px;line-height:1.6;color:#CCC">Wallbit: banco digital para trabajadores remotos en Latam (YC). Smart Plus Robotics: robots y sistemas autónomos para minería e infraestructura crítica.</span><span style="font-size:13px;line-height:1.6;color:#AAA"><b>Para nosotros:</b> buenos contactos; no vimos un desafío propio de ellos.</span></div>
+<div class="hud reveal"><span class="tag">USARLO</span><span class="px" style="font-size:11px;color:#fff">WISPR FLOW</span><span style="font-size:13px;line-height:1.6;color:#CCC">Dictado por voz para programar. 3 meses de Pro gratis para todos.</span><span style="font-size:13px;line-height:1.6;color:#AAA"><b>Para nosotros:</b> dictar prompts a la IA es más rápido que escribirlos.</span></div>
+</div>
+<div class="mcpanel obj reveal" style="max-width:820px"><span class="px" style="font-size:10px">LO QUE BUSCAN, EN SIMPLE</span><span style="font-size:14px;line-height:1.8;color:#2B2B2B">Los organizadores ofrecen a los sponsors que los equipos <b>construyan integraciones que funcionen</b> sobre sus herramientas, para flujos de empresas y del Estado. Los finalistas muestran <b>software funcionando</b> en el escenario. Traducido: problema real + herramienta de sponsor bien usada + demo en vivo.</span></div>
+<span class="src-note reveal">Fuentes: <a href="https://hackinfrafuturo.cl/" target="_blank" rel="noopener">hackinfrafuturo.cl</a> · <a href="https://hackinfrafuturo.cl/deck" target="_blank" rel="noopener">material para sponsors</a> · <a href="https://www.ecija.com/actualidad-insights/la-inteligencia-artificial-en-la-agilizacion-de-los-permisos-de-construccion/" target="_blank" rel="noopener">REVI (CChC + CENIA)</a> · <a href="https://www.buk.cl/productos/plataforma-de-rrhh" target="_blank" rel="noopener">Buk</a> · <a href="https://apps.shopify.com/webpay-1" target="_blank" rel="noopener">Payku</a></span>
 </section>
 
 <section id="datos" style="display:flex;flex-direction:column;gap:24px">
