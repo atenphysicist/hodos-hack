@@ -235,22 +235,18 @@ rodri:{name:'RODRIGO',role:'SEGURIDAD Y CONTROL',piece:'Control + negocio',dupla
  body:['LLSSSSLL','LLlKKlLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','lLKKKKLl','LLbbbbLL'],
  armA:['LLLL','LLLL','LlLL','LLLL','LLLL','LLlL','LLLL','LLLL','lLLL','LLLL','SSSS','SSSS'],
  leg:['CCCC','CCCC','CcCC','CCCC','CCCC','CCcC','CCCC','CCCC','CCCC','cccc','XXXX','XXXX'],shirt:'L'},
-ala:{name:'ALANIZ',role:'PITCH Y PRUEBAS',piece:'Historia + pruebas del agente',dupla:'rodri',long:true,slim:true,
+ala:{name:'ALANIZ',role:'PITCH Y PRUEBAS',piece:'Historia + pruebas del agente',dupla:'rodri',roblox:true,
  desc:'Cuenta el problema en 60 segundos y prueba que el agente hace lo que debe. La voz del equipo frente al jurado.',
  stats:[1,1,1,0,3,2],
- pal:{H:'#0E0A09',h:'#3A2A22',S:'#E2AD88',s:'#C99573',W:'#F7F7F7',E:'#3B2416',B:'#0E0A09',r:'#E8928A',L:'#C24E6A',P:'#1C1E24',p:'#30333D',J:'#2C3650',j:'#232B40',X:'#141414',g:'#D9B45A'},
- head:['HHHHHHHH','HHHhHHHH','HHHSSSSH','HBBSSBBH','HWESSEWH','HrSssSrH','HSLWWLSH','HSSLLSSH'],
- body:['HHPPPPHH','HHPgPPHH','HHppppHH','HHPPPPHH','HHPPPPHH','HHppppHH','HPPPPPPH','HPPPPPPH','pppppppp','PPPPPPPP','PPPPPPPP','pppppppp'],
- armA:['PPP','PPP','ppp','PPP','PPP','ppp','PPP','PPP','ppp','PPP','SSS','SSS'],
- leg:['JJJJ','JJJJ','JjJJ','JJJJ','JJJJ','JJjJ','JJJJ','JJJJ','JJJJ','jjjj','XXXX','XXXX'],shirt:'P'}
+ portrait:`<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="#3A3C44"/><path d="M14 30 L22 4 L36 24Z M86 30 L78 4 L64 24Z" fill="#0D0B0C"/><path d="M20 26 L23 12 L31 24Z M80 26 L77 12 L69 24Z" fill="#3A3436"/><path d="M10 40 Q8 18 50 16 Q92 18 90 40 L94 100 L6 100Z" fill="#0D0B0C"/><rect x="22" y="26" width="56" height="58" rx="16" fill="#E9C29C"/><path d="M20 24 Q50 12 80 24 L80 46 L72 36 L64 48 L56 34 L48 48 L40 34 L32 46 L26 36 L20 44Z" fill="#0D0B0C"/><path d="M32 58 Q38 50 44 58 M56 58 Q62 50 68 58" stroke="#2A1A16" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="66" rx="6" ry="3.6" fill="#F09A9A" opacity=".75"/><ellipse cx="64" cy="66" rx="6" ry="3.6" fill="#F09A9A" opacity=".75"/></svg>`}
 };
 const ORDER=['ivan','nico','rodri','ala'];
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let me=store.get('hodos.me','ivan');if(!P[me])me='ivan';
 
-function svg(map,pal){const h=map.length,w=map[0].length;let r='';map.forEach((row,y)=>[...row].forEach((c,x)=>{r+=`<rect x="${x}" y="${y}" width="1.04" height="1.04" fill="${pal[c]||c}"/>`}));return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" shape-rendering="crispEdges" width="100%" height="100%">${r}</svg>`}
-function face(w,h,css,c,pal){const d=document.createElement('div');d.className='f';d.style.cssText=`width:${w}px;height:${h}px;${css}`;if(Array.isArray(c))d.innerHTML=svg(c,pal);else d.style.background=pal[c]||c;return d}
+function svg(map,pal){const h=map.length,w=map[0].length;let r='';map.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='.')return;r+=`<rect x="${x}" y="${y}" width="1.04" height="1.04" fill="${pal[c]||c}"/>`}));return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" shape-rendering="crispEdges" width="100%" height="100%">${r}</svg>`}
+function face(w,h,css,c,pal){const d=document.createElement('div');d.className='f';d.style.cssText=`width:${w}px;height:${h}px;${css}`;if(Array.isArray(c))d.innerHTML=svg(c,pal);else d.style.background=c==='.'?'transparent':(pal[c]||c);return d}
 function box(W,H,D,f,pal,U){const b=document.createElement('div');b.className='bx';const w=W*U,h=H*U,d=D*U;b.style.width=w+'px';b.style.height=h+'px';
  b.append(
   face(w,h,`transform:translateZ(${d/2}px)`,f.front,pal),
@@ -266,19 +262,76 @@ function grass(U){const w=20,side=[];for(let y=0;y<4;y++){let r='';for(let x=0;x
  const top=[];for(let y=0;y<12;y++){let r='';for(let x=0;x<w;x++)r+=((x*5+y*3)%7===0)?'g':'G';top.push(r)}
  const s12=side.map(r=>r.slice(0,12));
  return box(w,4,12,{front:side,back:side,left:s12,right:s12,top:top,bottom:'D'},{G:'#5DA130',g:'#4A8A22',D:'#8B5A2B',d:'#6E4520'},U)}
+
+const RB={skin:'#E9C29C',skinD:'#D6AC84',red:'#C8141E',redD:'#9C0E16',fur:'#F5F3F1',furD:'#DCD8D4',hair:'#0D0B0C',hairL:'#2B2527',belt:'#3A2416',gold:'#D9A23A',blue:'#2B3A8F',wht:'#F3EFEA',line:'#B81820',yel:'#E6C534',sole:'#1A1A1A'};
+const SV=(vb,inner)=>`<svg viewBox="${vb}" preserveAspectRatio="none" width="100%" height="100%">${inner}</svg>`;
+const swirl=(y,w)=>`<path d="M4 ${y} q${w/6} -10 ${w/3} 0 t${w/3} 0 t${w/3} -4" stroke="${RB.line}" stroke-width="3" fill="none" opacity=".85"/>`;
+const T_FRONT=SV('0 0 160 160',`<rect width="160" height="160" fill="${RB.red}"/><rect width="160" height="22" fill="${RB.skin}"/><path d="M0 22 H160 V36 Q150 40 140 35 Q130 41 120 35 Q110 41 100 35 Q90 41 80 35 Q70 41 60 35 Q50 41 40 35 Q30 41 20 35 Q10 41 0 35Z" fill="${RB.fur}"/><rect x="0" y="40" width="14" height="52" fill="${RB.redD}" opacity=".55"/><rect x="146" y="40" width="14" height="52" fill="${RB.redD}" opacity=".55"/><rect y="90" width="160" height="16" fill="${RB.belt}"/><rect x="54" y="88" width="52" height="20" rx="3" fill="${RB.gold}"/><rect x="70" y="91" width="20" height="14" rx="2" fill="${RB.blue}"/><rect y="106" width="160" height="54" fill="${RB.wht}"/><rect y="112" width="160" height="5" fill="${RB.yel}"/><rect y="118" width="160" height="3" fill="${RB.line}"/>${swirl(134,150)}${swirl(150,150)}`);
+const T_BACK=SV('0 0 160 160',`<rect width="160" height="160" fill="${RB.red}"/><rect width="160" height="22" fill="${RB.skin}"/><path d="M0 22 H160 V36 Q120 42 80 36 Q40 42 0 36Z" fill="${RB.fur}"/><rect y="90" width="160" height="16" fill="${RB.belt}"/><rect y="106" width="160" height="54" fill="${RB.wht}"/><rect y="112" width="160" height="5" fill="${RB.yel}"/>${swirl(134,150)}`);
+const T_SIDE=SV('0 0 80 160',`<rect width="80" height="160" fill="${RB.redD}"/><rect width="80" height="22" fill="${RB.skinD}"/><rect y="22" width="80" height="14" fill="${RB.furD}"/><rect y="90" width="80" height="16" fill="${RB.belt}"/><rect y="106" width="80" height="54" fill="${RB.wht}"/><rect y="112" width="80" height="5" fill="${RB.yel}"/>${swirl(138,72)}`);
+const ARM=(d)=>SV('0 0 80 160',`<rect width="80" height="160" fill="${d?RB.skinD:RB.skin}"/><path d="M0 22 H80 V38 Q70 42 60 37 Q50 43 40 37 Q30 43 20 37 Q10 43 0 37Z" fill="${d?RB.furD:RB.fur}"/><rect y="38" width="80" height="90" fill="${d?RB.redD:RB.red}"/><rect x="58" y="38" width="22" height="90" fill="${RB.redD}" opacity=".5"/><rect y="64" width="80" height="4" fill="${RB.redD}" opacity=".6"/><rect y="96" width="80" height="4" fill="${RB.redD}" opacity=".6"/><path d="M0 126 Q10 122 20 127 Q30 121 40 127 Q50 121 60 127 Q70 121 80 126 V146 H0Z" fill="${d?RB.furD:RB.fur}"/>`);
+const LEG=(d)=>SV('0 0 80 160',`<rect width="80" height="160" fill="${d?RB.skinD:RB.skin}"/><rect width="80" height="26" fill="${RB.wht}"/>${swirl(14,72)}<rect y="24" width="80" height="3" fill="${RB.line}"/><rect y="74" width="80" height="18" fill="${d?RB.redD:'#B5121B'}"/><rect y="92" width="80" height="50" fill="${RB.wht}"/><path d="M6 100 Q40 128 74 100 M6 132 Q40 104 74 132" stroke="${RB.line}" stroke-width="3" fill="none"/><rect y="142" width="80" height="10" fill="#E6E2DE"/><rect y="152" width="80" height="8" fill="${RB.sole}"/>`);
+const FACE=SV('0 0 120 120',`<rect width="120" height="120" fill="${RB.skin}"/><path d="M28 70 Q38 56 48 70 M72 70 Q82 56 92 70" stroke="#2A1A16" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="84" rx="11" ry="6" fill="#F09A9A" opacity=".75"/><ellipse cx="84" cy="84" rx="11" ry="6" fill="#F09A9A" opacity=".75"/><path d="M56 92 Q60 95 64 92" stroke="#B0706A" stroke-width="2" fill="none"/>`);
+const BANGS=SV('0 0 140 60',`<path d="M0 0 H140 V40 L132 58 L122 34 L112 54 L100 30 L90 50 L78 28 L68 50 L56 28 L46 52 L34 30 L24 56 L14 34 L6 52 L0 38Z" fill="${RB.hair}"/><path d="M30 6 Q40 20 36 34 M70 4 Q74 18 70 30 M104 6 Q100 20 106 34" stroke="${RB.hairL}" stroke-width="3" fill="none"/>`);
+const HAIRW=SV('0 0 40 200',`<rect width="40" height="200" fill="${RB.hair}"/><path d="M10 0 Q22 40 10 80 Q0 120 14 160 Q22 180 12 200 M28 0 Q18 50 30 100 Q38 140 26 200" stroke="${RB.hairL}" stroke-width="3" fill="none"/>`);
+const HAIRB=SV('0 0 160 240',`<rect width="160" height="230" fill="${RB.hair}"/><path d="M0 230 Q10 240 20 228 Q30 240 40 228 Q50 242 60 228 Q70 240 80 228 Q90 242 100 228 Q110 240 120 228 Q130 242 140 228 Q150 240 160 230 V200 H0Z" fill="${RB.hair}"/><path d="M20 0 Q34 60 20 120 Q8 180 24 230 M60 0 Q50 70 64 140 Q72 190 58 232 M100 0 Q112 60 98 130 Q88 190 104 232 M140 0 Q128 70 142 150 Q150 200 136 230" stroke="${RB.hairL}" stroke-width="3" fill="none"/>`);
+const EAR=SV('0 0 50 60',`<path d="M2 60 L18 2 L48 60Z" fill="${RB.hair}"/><path d="M12 56 L20 20 L38 56Z" fill="#3A3436"/>`);
+const TAIL=SV('0 0 200 120',`<path d="M0 70 Q40 40 90 46 Q120 20 150 30 L146 12 L166 30 L176 8 L182 36 L200 26 L190 56 Q196 80 170 92 Q140 112 96 104 Q46 100 0 82Z" fill="#FBFAF8" stroke="#D9D5D0" stroke-width="2"/><path d="M60 70 Q110 60 160 60 M80 86 Q130 84 170 76" stroke="#E4E0DB" stroke-width="3" fill="none"/>`);
+function rface(w,h,css,c){const d=document.createElement('div');d.className='f';d.style.cssText=`width:${w}px;height:${h}px;${css}`;if(c==='.'){d.style.background='transparent'}else if(c.startsWith('<svg'))d.innerHTML=c;else d.style.background=c;return d}
+function rbox(W,H,D,f,U,rad){const b=document.createElement('div');b.className='bx';const w=W*U,h=H*U,d=D*U;b.style.width=w+'px';b.style.height=h+'px';const R=rad?`border-radius:${rad}px;overflow:hidden;`:'';
+ b.append(rface(w,h,R+`transform:translateZ(${d/2}px)`,f.front),rface(w,h,R+`transform:rotateY(180deg) translateZ(${d/2}px)`,f.back??f.front),
+ rface(d,h,R+`left:${(w-d)/2}px;transform:rotateY(90deg) translateZ(${w/2}px)`,f.right??f.side),rface(d,h,R+`left:${(w-d)/2}px;transform:rotateY(-90deg) translateZ(${w/2}px)`,f.left??f.side),
+ rface(w,d,R+`top:${(h-d)/2}px;transform:rotateX(90deg) translateZ(${h/2}px)`,f.top),rface(w,d,R+`top:${(h-d)/2}px;transform:rotateX(-90deg) translateZ(${h/2}px)`,f.bottom));return b}
+function placed(el,U,x,y,z,extra,cls){const o=document.createElement('div');o.className='pt';o.style.transform=`translate3d(${x*U}px,${y*U}px,${z*U}px) ${extra||''}`;if(cls){const i=document.createElement('div');i.className='pt '+cls;i.style.position='relative';i.append(el);o.append(i)}else o.append(el);return o}
+function plane(svgS,w,h,U){const d=document.createElement('div');d.style.cssText=`position:absolute;width:${w*U}px;height:${h*U}px;transform-origin:0 50%`;d.innerHTML=svgS;return d}
+function buildRoblox(rig,stage){
+ const U=Math.max(6,Math.min(8.5,Math.floor(stage.clientWidth/44)));
+ rig.style.width=32*U+'px';rig.style.height=48*U+'px';
+ const studs=SV('0 0 340 160',Array.from({length:7*3},(_,i)=>`<circle cx="${30+(i%7)*47}" cy="${30+Math.floor(i/7)*50}" r="12" fill="#B4B3B6" stroke="#8E8D90" stroke-width="2"/>`).join('')+'');
+ rig.append(placed(rbox(36,3,16,{front:'#9E9DA0',side:'#8F8E91',top:`linear-gradient(#A7A6A9,#A7A6A9)`,bottom:'#7F7E81'},U),U,-2,44,0));
+ const top=rig.lastChild.querySelector('.f:nth-child(5)');top.innerHTML=studs;top.style.background='#A7A6A9';
+ // tails
+ [[-28,-8,-10],[0,-18,-14],[28,-8,-10],[-14,6,-12],[14,6,-12]].forEach(([ry,rz,z],i)=>{const pl=plane(TAIL,20,12,U);pl.style.transform=`rotateY(${90+ry}deg) rotateZ(${rz-25}deg)`;rig.append(placed(pl,U,16,30,-3.6,''))});
+ // back hair
+ rig.append(placed(rbox(18,25,2.5,{front:HAIRB,back:HAIRB,side:RB.hair,top:RB.hair,bottom:RB.hair},U),U,7,2,-6.4));
+ // legs
+ rig.append(placed(rbox(8,16,8,{front:LEG(0),back:LEG(0),side:LEG(1),top:RB.wht,bottom:RB.sole},U),U,8,28,0));
+ rig.append(placed(rbox(8,16,8,{front:LEG(0),back:LEG(0),side:LEG(1),top:RB.wht,bottom:RB.sole},U),U,16,28,0));
+ // torso
+ rig.append(placed(rbox(16,16,8,{front:T_FRONT,back:T_BACK,side:T_SIDE,top:RB.skin,bottom:RB.wht},U),U,8,12,0));
+ // arms
+ rig.append(placed(rbox(8,16,8,{front:ARM(0),back:ARM(0),side:ARM(1),top:RB.skin,bottom:RB.skin},U),U,0,12,0,'','armA'));
+ rig.append(placed(rbox(8,16,8,{front:ARM(0),back:ARM(0),side:ARM(1),top:RB.skin,bottom:RB.skin},U),U,24,12,0,'','armB'));
+ // head (rounded)
+ rig.append(placed(rbox(12,12,12,{front:FACE,back:RB.hair,side:RB.skin,top:RB.hair,bottom:RB.skin},U,U*2.2),U,10,0,0));
+ // hair cap with bangs
+ rig.append(placed(rbox(14,6,14,{front:BANGS,back:RB.hair,side:RB.hair,top:RB.hair,bottom:'.'},U,U*2.4),U,9,-1.4,0));
+ // side curtains (wavy, over shoulders)
+ rig.append(placed(rbox(3.4,22,5,{front:HAIRW,back:HAIRW,side:HAIRW,top:RB.hair,bottom:RB.hair},U,U*1.2),U,7.2,3.5,2.4));
+ rig.append(placed(rbox(3.4,22,5,{front:HAIRW,back:HAIRW,side:HAIRW,top:RB.hair,bottom:RB.hair},U,U*1.2),U,21.4,3.5,2.4));
+ // fox ears
+ [[10,-15],[17.5,15]].forEach(([x,rz])=>{const e1=plane(EAR,5,6,U);e1.style.transformOrigin='50% 100%';e1.style.transform=`rotateZ(${rz}deg)`;const e2=plane(EAR,5,6,U);e2.style.transformOrigin='50% 100%';e2.style.transform=`rotateZ(${rz}deg) rotateY(180deg)`;rig.append(placed(e1,U,x,-6.2,2),placed(e2,U,x,-6.2,1.9))});
+}
+
 function build(id){
  const c=P[id],pal=c.pal,stage=$('#stage');const U=Math.max(7,Math.min(12,Math.floor(stage.clientWidth/30)));
- const rig=$('#rig');rig.innerHTML='';rig.style.width=16*U+'px';rig.style.height=36*U+'px';
+ const rig=$('#rig');rig.innerHTML='';if(c.roblox){buildRoblox(rig,stage);return}rig.style.width=16*U+'px';rig.style.height=36*U+'px';
  const S=c.long?SIDE_LONG:SIDE_SHORT,sh=c.shirt;
- const head=box(8,8,8,{front:c.head,back:'H',left:S,right:S.map(r=>[...r].reverse().join('')),top:'H',bottom:'S'},pal,U);
- const body=box(8,12,4,{front:c.body,back:c.long?'H':sh,side:sh,top:sh,bottom:sh},pal,U);
+ const ov=c.ov;
+ const lay=(base,over,du)=>{if(!over)return base;const w=document.createElement('div');w.className='pt';w.style.position='relative';w.append(base);const o=document.createElement('div');o.className='pt';o.style.transform=`translate3d(${-du*U}px,${-du*U}px,0)`;o.append(over);w.append(o);return w};
+ const head=lay(box(8,8,8,{front:c.head,back:c.headBack||'H',left:c.headL||S,right:c.headR||S.map(r=>[...r].reverse().join('')),top:'H',bottom:'S'},pal,U),
+  ov&&box(9,9,9,{front:ov.head,back:ov.headBack,left:ov.headL,right:ov.headR,top:'H',bottom:'.'},pal,U),.5);
+ const body=lay(box(8,12,4,{front:c.body,back:c.long?'H':sh,side:sh,top:sh,bottom:sh},pal,U),
+  ov&&box(8.5,12.5,4.5,{front:ov.body,back:ov.body.map(r=>r.replace(/\./g,'J').replace(/H/g,'J')),side:ov.bodySide,top:'.',bottom:'.'},pal,U),.25);
  const limb=m=>box(m[0].length,12,4,{front:m,back:m,side:m.map(r=>r.padEnd(4,r[0]).slice(0,4)),top:m[0][0],bottom:m[11][0]},pal,U);
- rig.append(part(-2,32,0,grass(U),U),part(4,20,0,limb(c.leg),U),part(8,20,0,limb(c.leg),U),part(4,8,0,body,U));
- if(c.long)rig.append(part(4,8,-2.6,box(8,12,1,{front:'H',side:'H',top:'H',bottom:'H'},pal,U),U));
+ const limbO=(m,o)=>lay(limb(m),o&&box(o[0].length+.5,12.5,4.5,{front:o,back:o,side:o.map(r=>r.padEnd(4,r[0]).slice(0,4)),top:'.',bottom:'.'},pal,U),.25);
+ rig.append(part(-2,32,0,grass(U),U),part(4,20,0,limbO(c.leg,ov&&ov.leg),U),part(8,20,0,limbO(c.leg,ov&&ov.leg),U),part(4,8,0,body,U));
+ if(c.long)rig.append(part(4,8,c.ov?-3:-2.6,box(8,12,c.ov?1.5:1,{front:c.drape||'H',side:'H',top:'H',bottom:'H'},pal,U),U));
  const ax=c.slim?1:0;
- rig.append(part(ax,8,0,limb(c.armA),U,'armA'),part(12,8,0,limb(c.armB||c.armA),U,'armB'),part(4,0,0,head,U));
+ rig.append(part(ax,8,0,limbO(c.armA,ov&&ov.arm),U,'armA'),part(12,8,0,limbO(c.armB||c.armA,ov&&ov.arm),U,'armB'),part(4,0,0,head,U));
 }
-const portrait=id=>`<div class="pf">${svg(P[id].head,P[id].pal)}</div>`;
+const faceSvg=id=>P[id].portrait||svg(P[id].head,P[id].pal);
+const portrait=id=>`<div class="pf">${faceSvg(id)}</div>`;
 const bars=v=>'<span class="bars">'+[1,2,3].map(n=>`<i style="background:${v>=n?'#80FF20':'#4A4A4A'}"></i>`).join('')+'</span>';
 function render(){
  const c=P[me],d=P[c.dupla];
@@ -290,7 +343,7 @@ function render(){
   <div style="display:flex;flex-direction:column;gap:5px">${c.stats.map((v,i)=>`<div style="display:flex;justify-content:space-between;align-items:center"><span class="vt" style="font-size:19px;color:#BBB">${LABELS[i]}</span>${bars(v)}</div>`).join('')}
   <span class="vt" style="font-size:16px;color:#777">stats autoevaluados en el formulario</span></div>
   <div style="display:flex;align-items:center;gap:12px;border-top:2px solid #333;padding-top:14px">
-   <div style="width:44px;height:44px;flex:none;box-shadow:0 0 0 3px #000">${svg(d.head,d.pal)}</div>
+   <div style="width:44px;height:44px;flex:none;box-shadow:0 0 0 3px #000">${faceSvg(c.dupla)}</div>
    <span style="font-size:13px;line-height:1.5;color:#CCC"><span class="px" style="font-size:9px;color:var(--xp)">DUPLA: ${d.name}</span><br>Si uno se traba, el otro entra.</span></div>
   ${c.bless?'<button class="btn" id="bless">EMOTE: <span style="font-family:serif;font-size:14px">☦</span> BENDICIÓN</button>':''}
   ${c.six?'<button class="btn" id="six">EMOTE: 6 7</button>':''}`;
