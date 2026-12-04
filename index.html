@@ -235,10 +235,25 @@ rodri:{name:'RODRIGO',role:'SEGURIDAD Y CONTROL',piece:'Control + negocio',dupla
  body:['LLSSSSLL','LLlKKlLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','lLKKKKLl','LLbbbbLL'],
  armA:['LLLL','LLLL','LlLL','LLLL','LLLL','LLlL','LLLL','LLLL','lLLL','LLLL','SSSS','SSSS'],
  leg:['CCCC','CCCC','CcCC','CCCC','CCCC','CCcC','CCCC','CCCC','CCCC','cccc','XXXX','XXXX'],shirt:'L'},
-ala:{name:'ALANIZ',role:'PITCH Y PRUEBAS',piece:'Historia + pruebas del agente',dupla:'rodri',roblox:true,
+ala:{name:'ALANIZ',role:'PITCH Y PRUEBAS',piece:'Historia + pruebas del agente',dupla:'rodri',long:true,slim:true,
  desc:'Cuenta el problema en 60 segundos y prueba que el agente hace lo que debe. La voz del equipo frente al jurado.',
  stats:[1,1,1,0,3,2],
- portrait:`<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="#3A3C44"/><path d="M14 30 L22 4 L36 24Z M86 30 L78 4 L64 24Z" fill="#0D0B0C"/><path d="M20 26 L23 12 L31 24Z M80 26 L77 12 L69 24Z" fill="#3A3436"/><path d="M10 40 Q8 18 50 16 Q92 18 90 40 L94 100 L6 100Z" fill="#0D0B0C"/><rect x="22" y="26" width="56" height="58" rx="16" fill="#E9C29C"/><path d="M20 24 Q50 12 80 24 L80 46 L72 36 L64 48 L56 34 L48 48 L40 34 L32 46 L26 36 L20 44Z" fill="#0D0B0C"/><path d="M32 58 Q38 50 44 58 M56 58 Q62 50 68 58" stroke="#2A1A16" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="66" rx="6" ry="3.6" fill="#F09A9A" opacity=".75"/><ellipse cx="64" cy="66" rx="6" ry="3.6" fill="#F09A9A" opacity=".75"/></svg>`}
+ pal:{H:'#0E0B0B',h:'#251D1D',d:'#070505',S:'#E8C6AD',s:'#D4AC91',B:'#1A1210',E:'#3A2618',W:'#FFFFFF',L:'#C98589',r:'#E9B0A4',n:'#CDD1D6',K:'#141214',k:'#232024',G:'#0C0B0D',A:'#BCC0C7',J:'#1C1C21',j:'#2A2A31',X:'#0E0E0E'},
+ head:['HHHhhHHH','HHSSSSHH','HSSSSSSH','HBBSSBBH','HWESSEWH','HrSsnSrH','HSSSSSSH','HSSLLSSH'],
+ headL:['HHHHHHHH','HhHHHhHH','HhHHHhHS','HhHHHhHS','HhHHHhSS','HhHHHhSS','HhHHHhHS','HhHHHhHH'],
+ headR:['HHHHHHHH','HHhHHHhH','SHhHHHhH','SHhHHHhH','SShHHHhH','SShHHHhH','SHhHHHhH','HHhHHHhH'],
+ headBack:['HhHHHhHH','HhHHHhHH','HhHHHhHH','HhHHHhHH','HhHHHhHH','HhHHHhHH','HhHHHhHH','HhHHHhHH'],
+ drape:['HhHHHhHH','HhHHHhHH','HhHHHhHH','HhHHHhHH','HhHHHhHH','HhHHHhHH','HhHHHhHH','HhHHHhHH','HhHHHhHH','HhHdHhHH','dhHdHhdH','dHHddHdd'],
+ body:['HKKKKKKH','HKKKKKKH','HKKKKKkH','HKKKKKkH','HKKKKKkH','HKKKKKkH','hKKKKKkh','KKKKKKkK','GGAAGGGG','JAJJJJJj','JJAAJJJj','JJJJJJJj'],
+ armA:['SSs','SSs','SSs','SSs','SSs','SSs','SSs','SSs','SSs','SSs','SSs','SSs'],
+ armB:['SSs','SSs','SSs','SSs','SSs','SSs','SSs','SSs','SSs','GGG','SSs','SSs'],
+ leg:['JJJj','JJJj','JJJj','JJJj','JJJj','JJJj','JJJj','JJJj','JJJj','JJJj','XXXX','XXXX'],shirt:'K',
+ ov:{head:['HHHHHHHH','HHHhhHHH','H......H','H......H','H......H','H......H','H......H','H......H'],
+  headL:['HHHHHHHH','HhHHHhHH','HhHHHhH.','HhHHHhH.','HhHHHhH.','HhHHHhH.','HhHHHhHH','HhHHHhHH'],
+  headR:['HHHHHHHH','HHhHHHhH','.HhHHHhH','.HhHHHhH','.HhHHHhH','.HhHHHhH','HHhHHHhH','HHhHHHhH'],
+  headBack:['HhHHHhHH','HhHHHhHH','HhHHHhHH','HhHHHhHH','HhHHHhHH','HhHHHhHH','HhHHHhHH','HdHHHdHH'],
+  body:['H......H','H......H','h......h','H......H','H......H','h......H','H......h','H......H','........','........','........','........'],
+  bodySide:['....','....','....','....','....','....','....','....','....','....','....','....']}}
 };
 const ORDER=['ivan','nico','rodri','ala'];
 const $=s=>document.querySelector(s);
@@ -337,7 +352,7 @@ function build(id){
  const head=lay(box(8,8,8,{front:c.head,back:c.headBack||'H',left:c.headL||S,right:c.headR||S.map(r=>[...r].reverse().join('')),top:'H',bottom:'S'},pal,U),
   ov&&box(9,9,9,{front:ov.head,back:ov.headBack,left:ov.headL,right:ov.headR,top:'H',bottom:'.'},pal,U),.5);
  const body=lay(box(8,12,4,{front:c.body,back:c.long?'H':sh,side:sh,top:sh,bottom:sh},pal,U),
-  ov&&box(8.5,12.5,4.5,{front:ov.body,back:ov.body.map(r=>r.replace(/\./g,'J').replace(/H/g,'J')),side:ov.bodySide,top:'.',bottom:'.'},pal,U),.25);
+  ov&&box(8.5,12.5,4.5,{front:ov.body,back:ov.bodyBack||'.',side:ov.bodySide,top:'.',bottom:'.'},pal,U),.25);
  const limb=m=>box(m[0].length,12,4,{front:m,back:m,side:m.map(r=>r.padEnd(4,r[0]).slice(0,4)),top:m[0][0],bottom:m[11][0]},pal,U);
  const limbO=(m,o)=>lay(limb(m),o&&box(o[0].length+.5,12.5,4.5,{front:o,back:o,side:o.map(r=>r.padEnd(4,r[0]).slice(0,4)),top:'.',bottom:'.'},pal,U),.25);
  rig.append(part(-2,32,0,grass(U),U),part(4,20,0,limbO(c.leg,ov&&ov.leg),U),part(8,20,0,limbO(c.leg,ov&&ov.leg),U),part(4,8,0,body,U));
