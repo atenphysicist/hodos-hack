@@ -54,6 +54,11 @@ h1{margin:0;font-size:clamp(26px,5vw,52px);line-height:1.35;color:#fff;text-shad
 @keyframes bless{0%{transform:rotateX(0)}25%,75%{transform:rotateX(150deg)}100%{transform:rotateX(0)}}
 .spark{position:absolute;left:50%;top:-20px;transform:translateX(-50%);font-family:serif;color:var(--gold);font-size:22px;opacity:0;text-shadow:0 0 10px var(--torch);pointer-events:none}
 .spark.go{animation:spark 2.2s ease-out}
+.spark.px67{font-family:'Press Start 2P',monospace;font-size:18px;color:var(--xp)}
+.s67 .armA{animation:s67a .55s ease-in-out 4}
+.s67 .armB{animation:s67b .55s ease-in-out 4}
+@keyframes s67a{0%,100%{transform:rotateX(70deg)}50%{transform:rotateX(110deg)}}
+@keyframes s67b{0%,100%{transform:rotateX(110deg)}50%{transform:rotateX(70deg)}}
 @keyframes spark{20%{opacity:1;transform:translate(-50%,-14px)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px)}}
 .hint{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-family:VT323,monospace;font-size:18px;color:#6E6E6E}
 .info{z-index:1;padding:22px;display:flex;flex-direction:column;gap:14px}
@@ -213,7 +218,7 @@ ivan:{name:'IVÁN',role:'INTEGRADOR',piece:'Agente + sistema real',dupla:'nico',
  body:['KRSSSSRK','KKRRRRKK','KKKKKKKK','KKKKKKKK','KKKKKKKK','KKKKKKKK','KKKKKKKK','KKKKKKKK','KKKKKKKK','kkkkkkkk','KKKKKKKK','KKKKKKKK'],
  armA:['KKKK','KKKK','KKKK','kkkk','SSSS','SSSS','SSSS','SSSS','SSSS','SSSS','sSSs','SSSS'],
  leg:['GGGG','GGGG','GGGG','GgGG','GGGG','GGGG','GGgG','GGGG','GGGG','gggg','XXXX','XXXX'],shirt:'K'},
-nico:{name:'NICOLÁS',role:'NEGOCIO E INTERFAZ',piece:'Negocio + pantalla de la demo',dupla:'ivan',
+nico:{name:'NICOLÁS',role:'NEGOCIO E INTERFAZ',piece:'Negocio + pantalla de la demo',dupla:'ivan',six:true,
  desc:'Quién paga, cuánto le duele y cómo se ve lo que mostramos. Además, segunda mano de Iván en APIs y backend.',
  stats:[2,2,1,1,1,2],
  pal:{H:'#1E1610',h:'#4A382B',S:'#B67C55',s:'#9C6644',W:'#F4F4F4',E:'#22160E',B:'#1E1610',D:'#6A4A36',M:'#7A3A2A',T:'#EDEDED',t:'#CFCFCF',K:'#1A1A1A',A:'#8A8A8A',J:'#4B70A6',j:'#3B5B8A',X:'#F0F0F0'},
@@ -230,13 +235,13 @@ rodri:{name:'RODRIGO',role:'SEGURIDAD Y CONTROL',piece:'Control + negocio',dupla
  body:['LLSSSSLL','LLlKKlLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','LLKKKKLL','lLKKKKLl','LLbbbbLL'],
  armA:['LLLL','LLLL','LlLL','LLLL','LLLL','LLlL','LLLL','LLLL','lLLL','LLLL','SSSS','SSSS'],
  leg:['CCCC','CCCC','CcCC','CCCC','CCCC','CCcC','CCCC','CCCC','CCCC','cccc','XXXX','XXXX'],shirt:'L'},
-ala:{name:'ALANIZ',role:'PITCH Y PRUEBAS',piece:'Historia + pruebas del agente',dupla:'rodri',long:true,
+ala:{name:'ALANIZ',role:'PITCH Y PRUEBAS',piece:'Historia + pruebas del agente',dupla:'rodri',long:true,slim:true,
  desc:'Cuenta el problema en 60 segundos y prueba que el agente hace lo que debe. La voz del equipo frente al jurado.',
  stats:[1,1,1,0,3,2],
- pal:{H:'#0E0A09',h:'#241B17',S:'#D9A27D',s:'#BF8863',W:'#F4F4F4',E:'#20140D',B:'#0E0A09',M:'#9A4A48',P:'#1C1E24',p:'#30333D',J:'#2C3650',j:'#232B40',X:'#141414'},
- head:['HHHHHHHH','HHHhHHHH','HSSSSSSH','HSBSSBSH','HWESSEWH','HSSssSSH','HSMWWMSH','HSSMMSSH'],
- body:['HPPPPPPH','HPPPPPPH','HppppppH','HPPPPPPH','HPPPPPPH','HppppppH','HPPPPPPH','HPPPPPPH','pppppppp','PPPPPPPP','PPPPPPPP','pppppppp'],
- armA:['PPPP','PPPP','pppp','PPPP','PPPP','pppp','PPPP','PPPP','pppp','PPPP','SSSS','SSSS'],
+ pal:{H:'#0E0A09',h:'#3A2A22',S:'#E2AD88',s:'#C99573',W:'#F7F7F7',E:'#3B2416',B:'#0E0A09',r:'#E8928A',L:'#C24E6A',P:'#1C1E24',p:'#30333D',J:'#2C3650',j:'#232B40',X:'#141414',g:'#D9B45A'},
+ head:['HHHHHHHH','HHHhHHHH','HHHSSSSH','HBBSSBBH','HWESSEWH','HrSssSrH','HSLWWLSH','HSSLLSSH'],
+ body:['HHPPPPHH','HHPgPPHH','HHppppHH','HHPPPPHH','HHPPPPHH','HHppppHH','HPPPPPPH','HPPPPPPH','pppppppp','PPPPPPPP','PPPPPPPP','pppppppp'],
+ armA:['PPP','PPP','ppp','PPP','PPP','ppp','PPP','PPP','ppp','PPP','SSS','SSS'],
  leg:['JJJJ','JJJJ','JjJJ','JJJJ','JJJJ','JJjJ','JJJJ','JJJJ','JJJJ','jjjj','XXXX','XXXX'],shirt:'P'}
 };
 const ORDER=['ivan','nico','rodri','ala'];
@@ -267,10 +272,11 @@ function build(id){
  const S=c.long?SIDE_LONG:SIDE_SHORT,sh=c.shirt;
  const head=box(8,8,8,{front:c.head,back:'H',left:S,right:S.map(r=>[...r].reverse().join('')),top:'H',bottom:'S'},pal,U);
  const body=box(8,12,4,{front:c.body,back:c.long?'H':sh,side:sh,top:sh,bottom:sh},pal,U);
- const limb=m=>box(4,12,4,{front:m,back:m,side:m,top:m[0][0],bottom:m[11][0]},pal,U);
+ const limb=m=>box(m[0].length,12,4,{front:m,back:m,side:m.map(r=>r.padEnd(4,r[0]).slice(0,4)),top:m[0][0],bottom:m[11][0]},pal,U);
  rig.append(part(-2,32,0,grass(U),U),part(4,20,0,limb(c.leg),U),part(8,20,0,limb(c.leg),U),part(4,8,0,body,U));
- if(c.long)rig.append(part(4,8,-2.6,box(8,10,1,{front:'H',side:'H',top:'H',bottom:'H'},pal,U),U));
- rig.append(part(0,8,0,limb(c.armA),U,'armA'),part(12,8,0,limb(c.armB||c.armA),U,'armB'),part(4,0,0,head,U));
+ if(c.long)rig.append(part(4,8,-2.6,box(8,12,1,{front:'H',side:'H',top:'H',bottom:'H'},pal,U),U));
+ const ax=c.slim?1:0;
+ rig.append(part(ax,8,0,limb(c.armA),U,'armA'),part(12,8,0,limb(c.armB||c.armA),U,'armB'),part(4,0,0,head,U));
 }
 const portrait=id=>`<div class="pf">${svg(P[id].head,P[id].pal)}</div>`;
 const bars=v=>'<span class="bars">'+[1,2,3].map(n=>`<i style="background:${v>=n?'#80FF20':'#4A4A4A'}"></i>`).join('')+'</span>';
@@ -286,7 +292,8 @@ function render(){
   <div style="display:flex;align-items:center;gap:12px;border-top:2px solid #333;padding-top:14px">
    <div style="width:44px;height:44px;flex:none;box-shadow:0 0 0 3px #000">${svg(d.head,d.pal)}</div>
    <span style="font-size:13px;line-height:1.5;color:#CCC"><span class="px" style="font-size:9px;color:var(--xp)">DUPLA: ${d.name}</span><br>Si uno se traba, el otro entra.</span></div>
-  ${c.bless?'<button class="btn" id="bless">EMOTE: <span style="font-family:serif;font-size:14px">☦</span> BENDICIÓN</button>':''}`;
+  ${c.bless?'<button class="btn" id="bless">EMOTE: <span style="font-family:serif;font-size:14px">☦</span> BENDICIÓN</button>':''}
+  ${c.six?'<button class="btn" id="six">EMOTE: 6 7</button>':''}`;
  const duos=[['ivan','nico','Agente, sistema real, negocio e interfaz. Uno construye, el otro lo convierte en algo que se entiende y se vende.'],['rodri','ala','Control, seguridad, historia y pitch. Los dos son los que mejor hablan frente al jurado.']];
  $('#duos').innerHTML=duos.map(([a,b,t])=>`<div class="hud duo"><div class="row">${portrait(a)}<span class="px" style="font-size:18px;color:var(--gold)">⇄</span>${portrait(b)}</div>
   <span class="px" style="font-size:11px;color:#fff;line-height:1.7">${P[a].name} + ${P[b].name}</span>
@@ -304,7 +311,8 @@ const end=()=>{if(drag){drag=false;manual=ang;t0=performance.now()}};
 st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-id]');if(b){me=b.dataset.id;store.set('hodos.me',me);manual=0;render();return}
- if(e.target.closest('#bless')){const r=$('#rig'),s=$('#spark');r.classList.remove('bless');s.classList.remove('go');void r.offsetWidth;r.classList.add('bless');s.classList.add('go');setTimeout(()=>{r.classList.remove('bless');s.classList.remove('go')},2300)}
+ const em=e.target.closest('#bless')?'bless':e.target.closest('#six')?'s67':null;
+ if(em){const r=$('#rig'),s=$('#spark');r.classList.remove('bless','s67');s.classList.remove('go','px67');s.textContent=em==='s67'?'6 7':'☦';if(em==='s67')s.classList.add('px67');void r.offsetWidth;r.classList.add(em);s.classList.add('go');setTimeout(()=>{r.classList.remove(em);s.classList.remove('go')},2300)}
 });
 document.querySelectorAll('.tabs a,.side a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.tabs a').forEach(t=>t.classList.toggle('on',t.getAttribute('href')===a.getAttribute('href')))}));
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>build(me),200)});
